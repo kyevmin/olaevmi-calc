@@ -2,7 +2,8 @@
 // plus a click-through of quizzes looking for Ukrainian text left in dynamic screens.
 import { chromium } from 'playwright';
 import fs from 'node:fs';
-const P = JSON.parse(fs.readFileSync('pairs.json', 'utf8'));
+const ONLY = process.env.ONLY ? process.env.ONLY.split(',') : null;
+const P = JSON.parse(fs.readFileSync('pairs.json', 'utf8')).filter(p => !ONLY || ONLY.includes(p[0]));
 const b = await chromium.launch();
 const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true,
   userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1' });
@@ -42,9 +43,10 @@ async function play(page) {
       const vis = e => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; };
       const C = [...document.querySelectorAll('button, label, [role=button], .opt, .option, .ans, .choice')].filter(e => vis(e) && !e.disabled && !/Назад|Back|ещё раз|ще раз|again/i.test(e.innerText) && !e.closest('a[href^=http]'));
       const nx = C.find(e => NX.test(e.innerText));
-      const opt = C.find(e => !NX.test(e.innerText) && e.tagName !== 'A' && !e.matches('[data-cur]'));
+      const fresh = C.filter(e => !e.dataset.clicked && !NX.test(e.innerText) && e.innerText.trim().length > 1 && !/←|→/.test(e.innerText) && !e.matches('[data-cur]'));
+      const opt = fresh.find(e => e.matches('.opt, .option, .ans, .choice, [aria-pressed]')) || fresh.find(e => e.tagName === 'LABEL');
       let acted = '';
-      if (opt && !opt.dataset.clicked) { opt.dataset.clicked = 1; opt.click(); acted += 'opt:' + opt.innerText.slice(0, 20); }
+      if (opt) { opt.dataset.clicked = 1; opt.click(); acted += 'opt:' + opt.innerText.slice(0, 20); }
       const nx2 = [...document.querySelectorAll('button, a')].find(e => vis(e) && !e.disabled && NX.test(e.innerText) && !(e.href || '').startsWith('http'));
       if (nx2) { nx2.click(); acted += ' next:' + nx2.innerText.slice(0, 20); }
       return acted;
