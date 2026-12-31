@@ -257,15 +257,15 @@ src="https://www.facebook.com/tr?id=1392638372396376&ev=PageView&noscript=1"
 
   <section class="offer-band" id="offer">
     <h2>Начни с причины</h2>
-    <p id="offerLine">Вместо очередной баночки: 7 уроков от Оли Евминой о том, как найти именно твою причину.</p>
+    <p id="offerLine">Вместо очередной баночки: 5 уроков от Оли Евминой о том, как найти именно твою причину.</p>
     <div class="offer">
       <span class="pill"><i></i>Цена и подарок действуют ещё <span id="tmr">15:00</span></span>
       <div class="price"><strong id="pNow">$11</strong><s id="pOld">$60</s></div>
       <ul class="incl">
-        <li>Интенсив «Роскошные волосы»: 7 видеоуроков</li>
+        <li>Интенсив «Роскошные волосы»: 5 видеоуроков</li>
         <li>Какие анализы сдать и как их читать</li>
         <li>План питания, рецепты, смузи, суперфуды</li>
-        <li>Как выбирать добавки и уход</li>
+        <li>Как выбирать шампунь и уход</li>
         <li>Доступ к материалам 90 дней</li>
       </ul>
       <a class="btn buy" href="#" data-place="offer" id="offerBtn">Начать за $11</a>
@@ -360,10 +360,10 @@ function update(){
     var d=Math.max(1,Math.round(priceC/(toCur(monthly)/30)));
     document.getElementById("xDays").textContent=d>=30?"1 месяц":d+" "+plural(d,"день","дня","дней");
     stats.hidden=false; hint.hidden=true;
-    document.getElementById("offerLine").textContent="Ты уже вложила "+money(total)+" в последствия. Теперь "+fmtCur(priceC)+" в причину: 7 уроков от Оли Евминой.";
+    document.getElementById("offerLine").textContent="Ты уже вложила "+money(total)+" в последствия. Теперь "+fmtCur(priceC)+" в причину: 5 уроков от Оли Евминой.";
   } else {
     stats.hidden=true; hint.hidden=false;
-    document.getElementById("offerLine").textContent="Вместо очередной баночки: 7 уроков от Оли Евминой о том, как найти именно твою причину.";
+    document.getElementById("offerLine").textContent="Вместо очередной баночки: 5 уроков от Оли Евминой о том, как найти именно твою причину.";
   }
 }
 function daysFor(monthly){ var d=Math.max(1,Math.round(PRICE/(monthly/30))); return d>=30?"месяц":d+" "+plural(d,"день","дня","дней"); }
